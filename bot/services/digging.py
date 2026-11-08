@@ -35,6 +35,7 @@ def roll_outcome(command: str, rng: random.Random) -> str:
         total += chance
         if roll <= total:
             return outcome
+    raise ValueError(f"Chances for {command} add up to less than 100")
 
 
 async def pick_artifact(db: aiosqlite.Connection, rarity: str) -> aiosqlite.Row | None:
@@ -61,6 +62,8 @@ async def dig(
     The player must already be registered. Everything happens in one transaction,
     so two quick /dig commands cannot spend the same shovel twice.
     """
+    if now.tzinfo is None:
+        raise ValueError("now must be timezone-aware (UTC)")
     if rng is None:
         rng = random.Random()
     cost = DIG_COST[command]
@@ -79,7 +82,12 @@ async def dig(
             return DigResult(enough_shovels=False, cost=cost, shovels=shovels, minutes_to_wait=wait)
 
         shovels = shovels - cost
-        await repository.save_shovels(db, user_id, shovels, last_tick)
+        saved = await repository.update_shovels(
+            db, user_id, user["shovels"], user["last_shovel_tick"], shovels, last_tick
+        )
+        if not saved:
+            # Should never happen: the transaction lock keeps other digs out.
+            raise RuntimeError("Shovels changed during the dig")
 
         outcome = roll_outcome(command, rng)
         artifact = None

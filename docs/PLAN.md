@@ -61,7 +61,7 @@ Telegram → handlers/ → services/ → repository.py → SQLite
 
 Store all times as UTC ISO strings. Display them in Moscow time (see issue 14).
 
-Shovel spending must be atomic, because two `/dig` commands sent quickly can run concurrently. Recalculate and spend inside one transaction (`BEGIN IMMEDIATE`). The spend is `UPDATE … WHERE shovels >= cost`.
+Shovel spending must be atomic, because two `/dig` commands sent quickly can run concurrently. Recalculate and spend inside one transaction (`BEGIN IMMEDIATE`). The spend is `UPDATE … WHERE shovels = <read value> AND last_shovel_tick = <read value>`, so a row changed by someone else is never overwritten.
 
 ### Scenario → handler map
 

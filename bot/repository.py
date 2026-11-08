@@ -1,7 +1,14 @@
-"""All SQL queries live here. The rest of the code never talks to the database directly."""
+"""All SQL queries live here. The rest of the code never talks to the database directly.
+
+The connection works in autocommit mode: every statement is saved at once.
+When several statements must be saved together, wrap them in transaction().
+Never call db.commit() outside this file.
+"""
 
 import asyncio
+import weakref
 from contextlib import asynccontextmanager
+from contextvars import ContextVar
 from datetime import datetime
 from pathlib import Path
 
@@ -12,11 +19,23 @@ SCHEMA_PATH = Path(__file__).parent.parent / "schema.sql"
 # The bot shares one connection between all handlers. SQLite transactions do not
 # separate two coroutines that use the same connection, so we also need a lock:
 # only one transaction at a time per connection.
-_transaction_locks: dict[aiosqlite.Connection, asyncio.Lock] = {}
+# A weak dictionary forgets a connection (and its lock) once the connection is gone.
+_transaction_locks: weakref.WeakKeyDictionary = weakref.WeakKeyDictionary()
+
+# True while the current coroutine is inside transaction(). Used to catch nesting,
+# which would otherwise wait for its own lock forever.
+_in_transaction: ContextVar[bool] = ContextVar("in_transaction", default=False)
+
+
+def _check_aware(now: datetime) -> None:
+    """All times are stored in UTC, so a time without a timezone is a bug."""
+    if now.tzinfo is None:
+        raise ValueError("now must be timezone-aware (UTC)")
 
 
 async def connect(db_path: str | Path) -> aiosqlite.Connection:
-    db = await aiosqlite.connect(db_path)
+    # isolation_level=None: Python does not open hidden transactions for us.
+    db = await aiosqlite.connect(db_path, isolation_level=None)
     db.row_factory = aiosqlite.Row
     # SQLite does not check foreign keys unless this is turned on for every connection.
     await db.execute("PRAGMA foreign_keys = ON")
@@ -26,25 +45,34 @@ async def connect(db_path: str | Path) -> aiosqlite.Connection:
 async def create_tables(db: aiosqlite.Connection) -> None:
     schema = SCHEMA_PATH.read_text(encoding="utf-8")
     await db.executescript(schema)
-    await db.commit()
 
 
 @asynccontextmanager
 async def transaction(db: aiosqlite.Connection):
-    """Run several queries as one unit: either all of them are saved or none."""
+    """Run several queries as one unit: either all of them are saved or none.
+
+    transaction() cannot be nested: put all the queries into one block.
+    """
+    if _in_transaction.get():
+        raise RuntimeError("transaction() cannot be nested")
+
     if db not in _transaction_locks:
         _transaction_locks[db] = asyncio.Lock()
 
     async with _transaction_locks[db]:
-        # IMMEDIATE takes the write lock at once, so other processes
-        # (for example a backup or the seed script) wait for us.
-        await db.execute("BEGIN IMMEDIATE")
+        token = _in_transaction.set(True)
         try:
-            yield
-        except BaseException:
-            await db.rollback()
-            raise
-        await db.commit()
+            # IMMEDIATE takes the write lock at once, so other processes
+            # (for example a backup or the seed script) wait for us.
+            await db.execute("BEGIN IMMEDIATE")
+            try:
+                yield
+            except BaseException:
+                await db.rollback()
+                raise
+            await db.commit()
+        finally:
+            _in_transaction.reset(token)
 
 
 # users
@@ -66,6 +94,7 @@ async def upsert_user(
 
     An existing player keeps their shovels.
     """
+    _check_aware(now)
     now_text = now.isoformat()
     await db.execute(
         """
@@ -79,16 +108,27 @@ async def upsert_user(
     )
 
 
-async def save_shovels(
+async def update_shovels(
     db: aiosqlite.Connection,
     telegram_id: int,
-    shovels: int,
-    last_shovel_tick: datetime,
-) -> None:
-    await db.execute(
-        "UPDATE users SET shovels = ?, last_shovel_tick = ? WHERE telegram_id = ?",
-        (shovels, last_shovel_tick.isoformat(), telegram_id),
+    old_shovels: int,
+    old_tick: str,
+    new_shovels: int,
+    new_tick: datetime,
+) -> bool:
+    """Save the new shovels, but only if the row still has the old values we read.
+
+    `old_tick` is the text exactly as it was read from the database.
+    Return False if someone changed the row in between (then nothing is saved).
+    """
+    cursor = await db.execute(
+        """
+        UPDATE users SET shovels = ?, last_shovel_tick = ?
+        WHERE telegram_id = ? AND shovels = ? AND last_shovel_tick = ?
+        """,
+        (new_shovels, new_tick.isoformat(), telegram_id, old_shovels, old_tick),
     )
+    return cursor.rowcount == 1
 
 
 # artifacts
