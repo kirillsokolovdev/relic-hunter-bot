@@ -3,6 +3,9 @@
 import math
 from datetime import datetime, timedelta
 
+import aiosqlite
+
+from bot import repository
 from bot.constants import MAX_SHOVELS, SHOVEL_REGEN_MINUTES
 
 REGEN_PERIOD = timedelta(minutes=SHOVEL_REGEN_MINUTES)
@@ -44,3 +47,20 @@ def minutes_until(need: int, shovels: int, last_tick: datetime, now: datetime) -
     seconds_left = (ready_at - now).total_seconds()
     # Round up, so the player never comes back a minute too early.
     return math.ceil(seconds_left / 60)
+
+
+async def current_shovels(db: aiosqlite.Connection, user_id: int, now: datetime) -> tuple[int, int]:
+    """Return the player's shovels right now and the minutes until the next one (0 if full).
+
+    Nothing is saved: the result depends only on the stored row and the time.
+    """
+    user = await repository.get_user(db, user_id)
+    if user is None:
+        raise ValueError(f"User {user_id} is not registered")
+
+    last_tick = datetime.fromisoformat(user["last_shovel_tick"])
+    shovels, last_tick = recalc(user["shovels"], last_tick, now)
+    minutes_to_next = minutes_until(shovels + 1, shovels, last_tick, now)
+    if shovels >= MAX_SHOVELS:
+        minutes_to_next = 0
+    return shovels, minutes_to_next

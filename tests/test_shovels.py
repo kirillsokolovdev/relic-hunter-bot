@@ -1,6 +1,9 @@
 from datetime import datetime, timedelta, timezone
 
-from bot.services.shovels import minutes_until, recalc
+import pytest
+
+from bot import repository
+from bot.services.shovels import current_shovels, minutes_until, recalc
 
 NOW = datetime(2026, 11, 8, 12, 0, tzinfo=timezone.utc)
 
@@ -73,3 +76,42 @@ def test_minutes_until_is_zero_when_enough():
 def test_minutes_until_rounds_up():
     tick = NOW - timedelta(minutes=29, seconds=30)
     assert minutes_until(1, 0, tick, NOW) == 1
+
+
+# ---------- current_shovels ----------
+
+
+async def add_user(db, user_id, shovels, last_tick):
+    await repository.upsert_user(db, user_id, "player", 10, NOW)
+    await db.execute(
+        "UPDATE users SET shovels = ?, last_shovel_tick = ? WHERE telegram_id = ?",
+        (shovels, last_tick.isoformat(), user_id),
+    )
+
+
+async def test_current_shovels_full_stock(db):
+    await add_user(db, 1, 10, minutes_ago(500))
+    assert await current_shovels(db, 1, NOW) == (10, 0)
+
+
+async def test_current_shovels_partial_tick(db):
+    # 3 shovels, last tick 25 minutes ago: the next one comes in 5 minutes (ФТ-08 example).
+    await add_user(db, 1, 3, minutes_ago(25))
+    assert await current_shovels(db, 1, NOW) == (3, 5)
+
+
+async def test_current_shovels_counts_regenerated_shovels(db):
+    await add_user(db, 1, 3, minutes_ago(70))
+    assert await current_shovels(db, 1, NOW) == (5, 20)
+
+
+async def test_current_shovels_does_not_save_anything(db):
+    await add_user(db, 1, 3, minutes_ago(70))
+    await current_shovels(db, 1, NOW)
+    user = await repository.get_user(db, 1)
+    assert user["shovels"] == 3
+
+
+async def test_current_shovels_unknown_user_raises(db):
+    with pytest.raises(ValueError):
+        await current_shovels(db, 1, NOW)

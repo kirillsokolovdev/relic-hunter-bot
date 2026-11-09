@@ -5,26 +5,54 @@ import logging
 
 from aiogram import Bot, Dispatcher
 from aiogram.client.default import DefaultBotProperties
+from aiogram.types import BotCommand, BotCommandScopeAllGroupChats, BotCommandScopeAllPrivateChats
 
 from bot import repository
 from bot.config import load_config
-from bot.handlers import player
+from bot.handlers import fallback, player
+from bot.jokes import load_jokes
+from bot.middlewares import UserMiddleware
+from bot.paths import COLLAPSE_IMAGE, IMAGES_DIR
+from bot.texts import COMMAND_DESCRIPTIONS, GROUP_COMMANDS, PRIVATE_COMMANDS
+
+
+def make_commands(names: list[str]) -> list[BotCommand]:
+    commands = []
+    for name in names:
+        commands.append(BotCommand(command=name, description=COMMAND_DESCRIPTIONS[name]))
+    return commands
+
+
+async def set_command_menus(bot: Bot) -> None:
+    """ФТ-01: different menus for private and group chats."""
+    await bot.set_my_commands(make_commands(PRIVATE_COMMANDS), scope=BotCommandScopeAllPrivateChats())
+    await bot.set_my_commands(make_commands(GROUP_COMMANDS), scope=BotCommandScopeAllGroupChats())
 
 
 async def main() -> None:
     logging.basicConfig(level=logging.INFO)
     config = load_config()
 
+    jokes = load_jokes()
+    if not (IMAGES_DIR / COLLAPSE_IMAGE).exists():
+        raise RuntimeError(f"Collapse picture not found: {IMAGES_DIR / COLLAPSE_IMAGE}")
+
     db = await repository.connect(config.db_path)
     await repository.create_tables(db)
 
     bot = Bot(token=config.bot_token, default=DefaultBotProperties(parse_mode="HTML"))
     dispatcher = Dispatcher()
-    # Handlers can get the connection as a "db" argument.
+    # Handlers can get these as "db" and "jokes" arguments.
     dispatcher["db"] = db
+    dispatcher["jokes"] = jokes
+
+    player.router.message.middleware(UserMiddleware())
     dispatcher.include_router(player.router)
+    # The fallback router must be the last one.
+    dispatcher.include_router(fallback.router)
 
     try:
+        await set_command_menus(bot)
         await dispatcher.start_polling(bot)
     finally:
         await db.close()

@@ -13,6 +13,12 @@ class Config:
     db_path: str
 
 
+def get_db_path() -> str:
+    """The database path alone. The seed script needs it without a bot token."""
+    load_dotenv()
+    return os.getenv("DB_PATH", "relic_hunter.db")
+
+
 def load_config() -> Config:
     load_dotenv()
 
@@ -22,7 +28,7 @@ def load_config() -> Config:
 
     # The password hash is needed only from M4 (admin login).
     admin_password_hash = os.getenv("ADMIN_PASSWORD_HASH", "")
-    db_path = os.getenv("DB_PATH", "relic_hunter.db")
+    db_path = get_db_path()
 
     return Config(
         bot_token=bot_token,

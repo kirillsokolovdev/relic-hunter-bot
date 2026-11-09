@@ -38,3 +38,18 @@ RARITY_FALLBACK_ORDER = {
     "rare": ["rare", "common", "legendary"],
     "legendary": ["legendary", "rare", "common"],
 }
+
+# How regions and rarities are shown to players. The database stores the codes.
+REGION_LABELS = {
+    "egypt": "🏺 Египет",
+    "greece": "🏛 Греция",
+    "rome": "🏟 Рим",
+    "mesopotamia": "🦁 Месопотамия",
+}
+
+# The SOW shows rarities in English (for example «Редкость: Rare»).
+RARITY_LABELS = {
+    "common": "Common",
+    "rare": "Rare",
+    "legendary": "Legendary",
+}

@@ -148,6 +148,45 @@ async def random_artifact_by_rarity(db: aiosqlite.Connection, rarity: str) -> ai
     return await cursor.fetchone()
 
 
+async def insert_artifact(
+    db: aiosqlite.Connection,
+    met_object_id: int,
+    title: str,
+    region: str,
+    rarity: str,
+    object_date: str | None,
+    image_url: str,
+    museum_url: str,
+    is_published: bool,
+    now: datetime,
+) -> bool:
+    """Add an exhibit to the catalog. Return False if this ID is already there (nothing is changed)."""
+    _check_aware(now)
+    now_text = now.isoformat()
+    cursor = await db.execute(
+        """
+        INSERT INTO artifacts (met_object_id, title, region, rarity, object_date, image_url,
+                               museum_url, is_published, added_at, updated_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT (met_object_id) DO NOTHING
+        """,
+        (met_object_id, title, region, rarity, object_date, image_url, museum_url,
+         int(is_published), now_text, now_text),
+    )
+    return cursor.rowcount == 1
+
+
+async def set_tg_file_id(db: aiosqlite.Connection, met_object_id: int, file_id: str) -> None:
+    """Remember the Telegram file_id of the exhibit photo (SOW 8.1).
+
+    updated_at is not changed: it only tracks the admin's edits.
+    """
+    await db.execute(
+        "UPDATE artifacts SET tg_file_id = ? WHERE met_object_id = ?",
+        (file_id, met_object_id),
+    )
+
+
 # finds
 
 

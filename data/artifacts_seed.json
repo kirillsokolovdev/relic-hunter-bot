@@ -1,0 +1,56 @@
+[
+  {
+    "met_object_id": 548974,
+    "title": "Скарабей",
+    "region": "egypt",
+    "rarity": "common",
+    "object_date": "ок. 1491–1473 гг. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/eg/web-large/36.3.28_EGDP021436.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/548974"
+  },
+  {
+    "met_object_id": 328761,
+    "title": "Цилиндрическая печать",
+    "region": "mesopotamia",
+    "rarity": "common",
+    "object_date": "ок. XVIII–XVI вв. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DP-12499-011.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/328761"
+  },
+  {
+    "met_object_id": 251350,
+    "title": "Мраморный портрет молодой женщины",
+    "region": "rome",
+    "rarity": "rare",
+    "object_date": "150–175 гг. н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/gr/web-large/DP331280.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/251350"
+  },
+  {
+    "met_object_id": 255695,
+    "title": "Бронзовая статуэтка Артемиды",
+    "region": "greece",
+    "rarity": "rare",
+    "object_date": "III–I вв. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/gr/web-large/DP20840.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/255695"
+  },
+  {
+    "met_object_id": 544442,
+    "title": "Сфинкс Хатшепсут",
+    "region": "egypt",
+    "rarity": "legendary",
+    "object_date": "ок. 1473–1458 гг. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/eg/web-large/DP-24216-003.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/544442"
+  },
+  {
+    "met_object_id": 322608,
+    "title": "Крылатый бык с головой человека (ламассу)",
+    "region": "mesopotamia",
+    "rarity": "legendary",
+    "object_date": "ок. 883–859 гг. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DT879.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/322608"
+  }
+]
