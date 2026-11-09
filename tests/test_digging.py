@@ -260,6 +260,39 @@ async def test_two_quick_digs_cannot_spend_the_same_shovel(db):
     assert user["shovels"] == 0
 
 
+async def test_unlimited_dig_works_with_no_shovels_and_changes_nothing(db):
+    await add_artifact(db, 1, "common")
+    await add_user(db, shovels=0)
+    user_before = tuple(await repository.get_user(db, USER_ID))
+
+    result = await dig(db, USER_ID, "dig", NOW, FixedRng(ROLL_COMMON), unlimited=True)
+
+    assert result.enough_shovels
+    assert result.outcome == "common"
+    assert result.shovels == 0
+    assert tuple(await repository.get_user(db, USER_ID)) == user_before
+    assert await count_rows(db, "finds") == 1
+    assert await count_rows(db, "digs") == 1
+
+
+async def test_unlimited_deep_works_with_one_shovel(db):
+    await add_artifact(db, 1, "common")
+    await add_user(db, shovels=1)
+
+    result = await dig(db, USER_ID, "deep", NOW, FixedRng(ROLL_COMMON), unlimited=True)
+
+    assert result.enough_shovels
+    assert result.shovels == 1
+    user = await repository.get_user(db, USER_ID)
+    assert user["shovels"] == 1
+
+
+async def test_not_unlimited_still_blocks_with_no_shovels(db):
+    await add_user(db, shovels=0)
+    result = await dig(db, USER_ID, "dig", NOW, FixedRng(ROLL_COMMON), unlimited=False)
+    assert not result.enough_shovels
+
+
 async def test_unknown_user_raises(db):
     with pytest.raises(ValueError):
         await dig(db, 999, "dig", NOW, FixedRng(ROLL_COMMON))

@@ -42,9 +42,15 @@ async def main() -> None:
 
     bot = Bot(token=config.bot_token, default=DefaultBotProperties(parse_mode="HTML"))
     dispatcher = Dispatcher()
-    # Handlers can get these as "db" and "jokes" arguments.
+    # Handlers can get these as "db", "jokes" and "config" arguments.
     dispatcher["db"] = db
     dispatcher["jokes"] = jokes
+    dispatcher["config"] = config
+
+    if config.dev_unlimited_shovels:
+        logging.warning("DEV_UNLIMITED_SHOVELS is on: every player has unlimited shovels!")
+    if config.unlimited_user_ids:
+        logging.warning("Unlimited shovels for users: %s", sorted(config.unlimited_user_ids))
 
     player.router.message.middleware(UserMiddleware())
     dispatcher.include_router(player.router)

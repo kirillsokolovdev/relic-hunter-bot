@@ -32,6 +32,11 @@ pytest                                # run all tests
 pytest tests/test_x.py::test_name     # run a single test
 ```
 
+Testing without shovel limits (set in `.env`, see `.env.example`):
+
+- `UNLIMITED_SHOVELS_USER_IDS=123,456`: these Telegram users never run out of shovels.
+- `DEV_UNLIMITED_SHOVELS=1`: everyone has unlimited shovels (local development only).
+
 ## Rules
 
 - Keep code simple and beginner-readable. No clever one-liners.

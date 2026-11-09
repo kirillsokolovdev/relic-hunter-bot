@@ -56,11 +56,15 @@ async def dig(
     command: str,
     now: datetime,
     rng: random.Random | None = None,
+    unlimited: bool = False,
 ) -> DigResult:
     """Spend shovels and dig once. `command` is "dig" or "deep".
 
     The player must already be registered. Everything happens in one transaction,
     so two quick /dig commands cannot spend the same shovel twice.
+
+    If `unlimited` is True (testing), shovels are not checked or spent
+    and the player's shovel data is not changed. The dig itself works as usual.
     """
     if now.tzinfo is None:
         raise ValueError("now must be timezone-aware (UTC)")
@@ -76,18 +80,19 @@ async def dig(
         last_tick = datetime.fromisoformat(user["last_shovel_tick"])
         shovels, last_tick = shovel_math.recalc(user["shovels"], last_tick, now)
 
-        # ФТ-11: not enough shovels, the dig does not happen.
-        if shovels < cost:
-            wait = shovel_math.minutes_until(cost, shovels, last_tick, now)
-            return DigResult(enough_shovels=False, cost=cost, shovels=shovels, minutes_to_wait=wait)
+        if not unlimited:
+            # ФТ-11: not enough shovels, the dig does not happen.
+            if shovels < cost:
+                wait = shovel_math.minutes_until(cost, shovels, last_tick, now)
+                return DigResult(enough_shovels=False, cost=cost, shovels=shovels, minutes_to_wait=wait)
 
-        shovels = shovels - cost
-        saved = await repository.update_shovels(
-            db, user_id, user["shovels"], user["last_shovel_tick"], shovels, last_tick
-        )
-        if not saved:
-            # Should never happen: the transaction lock keeps other digs out.
-            raise RuntimeError("Shovels changed during the dig")
+            shovels = shovels - cost
+            saved = await repository.update_shovels(
+                db, user_id, user["shovels"], user["last_shovel_tick"], shovels, last_tick
+            )
+            if not saved:
+                # Should never happen: the transaction lock keeps other digs out.
+                raise RuntimeError("Shovels changed during the dig")
 
         outcome = roll_outcome(command, rng)
         artifact = None

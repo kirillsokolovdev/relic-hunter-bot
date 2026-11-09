@@ -9,6 +9,7 @@ from aiogram.filters import Command, CommandStart
 from aiogram.types import Message
 
 from bot import media, texts
+from bot.config import Config
 from bot.paths import COLLAPSE_IMAGE
 from bot.services import digging
 from bot.services.shovels import current_shovels
@@ -43,18 +44,21 @@ async def shovels_command(message: Message, db: aiosqlite.Connection) -> None:
 
 
 @router.message(Command("dig"))
-async def dig_command(message: Message, db: aiosqlite.Connection, jokes: list[dict]) -> None:
-    await run_dig(message, db, jokes, "dig")
+async def dig_command(message: Message, db: aiosqlite.Connection, jokes: list[dict], config: Config) -> None:
+    await run_dig(message, db, jokes, config, "dig")
 
 
 @router.message(Command("deep"))
-async def deep_command(message: Message, db: aiosqlite.Connection, jokes: list[dict]) -> None:
-    await run_dig(message, db, jokes, "deep")
+async def deep_command(message: Message, db: aiosqlite.Connection, jokes: list[dict], config: Config) -> None:
+    await run_dig(message, db, jokes, config, "deep")
 
 
-async def run_dig(message: Message, db: aiosqlite.Connection, jokes: list[dict], command: str) -> None:
+async def run_dig(
+    message: Message, db: aiosqlite.Connection, jokes: list[dict], config: Config, command: str
+) -> None:
     now = datetime.now(timezone.utc)
-    result = await digging.dig(db, message.from_user.id, command, now)
+    unlimited = config.has_unlimited_shovels(message.from_user.id)
+    result = await digging.dig(db, message.from_user.id, command, now, unlimited=unlimited)
 
     if not result.enough_shovels:
         await reply(message, texts.not_enough_text(result.cost, result.shovels, result.minutes_to_wait))
