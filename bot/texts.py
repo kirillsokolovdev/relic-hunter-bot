@@ -39,6 +39,15 @@ DUPLICATE_TEXT = "Этот предмет уже есть в вашем музе
 
 DIG_MORE_TEXT = "Копать ещё: /dig или /deep"
 
+# ФТ-18: empty museum
+EMPTY_MUSEUM_TEXT = "В вашем музее пока пусто. Начните с /dig"
+
+# A deep link with an ID that is not in the catalog or is not published
+ARTIFACT_NOT_FOUND_TEXT = "Такого экспоната нет"
+
+# Button under the museum summary in a group chat
+OPEN_MUSEUM_BUTTON = "🏛 Открыть свой музей"
+
 # Command menus (ФТ-01). /admin is never in a menu.
 COMMAND_DESCRIPTIONS = {
     "start": "Начать игру",
@@ -93,3 +102,58 @@ def shovels_text(shovels: int, minutes_to_next: int) -> str:
     if shovels >= MAX_SHOVELS:
         return f"🪏 {shovels}/{MAX_SHOVELS}, запас полный"
     return f"🪏 {shovels}/{MAX_SHOVELS}, следующая через {minutes_to_next} мин"
+
+
+def museum_region_header(region: str, count: int, continued: bool = False) -> str:
+    """Э-7, Листинг №1: «🏺 Египет (3)». A continuation chunk gets a note instead of the count."""
+    if continued:
+        return f"{REGION_LABELS[region]} (продолжение)"
+    return f"{REGION_LABELS[region]} ({count})"
+
+
+def museum_item_line(number: int, title: str, url: str) -> str:
+    """Э-7: a numbered title that is a link (ФТ-19)."""
+    return f'{number}. <a href="{html.escape(url)}">{html.escape(title)}</a>'
+
+
+def museum_card_caption(artifact) -> str:
+    """Э-8: the card opened from the museum (ФТ-19). No shovels and no dig hint here."""
+    lines = []
+    lines.append(f"<b>{html.escape(artifact['title'])}</b>")
+    if artifact["object_date"]:
+        lines.append(f"Датировка: {html.escape(artifact['object_date'])}")
+    lines.append(f"Регион: {REGION_LABELS[artifact['region']]}")
+    lines.append(f"Редкость: {RARITY_LABELS[artifact['rarity']]}")
+    lines.append("")
+    lines.append(f'<a href="{html.escape(artifact["museum_url"])}">Подробнее на сайте музея</a>')
+    return "\n".join(lines)
+
+
+def exhibits_text(count: int) -> str:
+    """«1 экспонат», «2 экспоната», «5 экспонатов»: the word depends on the number."""
+    last_two = count % 100
+    last_one = count % 10
+    if last_two in (11, 12, 13, 14):
+        word = "экспонатов"
+    elif last_one == 1:
+        word = "экспонат"
+    elif last_one in (2, 3, 4):
+        word = "экспоната"
+    else:
+        word = "экспонатов"
+    return f"{count} {word}"
+
+
+def museum_group_summary(region_counts: list[tuple[str, int]]) -> str:
+    """Э-7 in a group chat: the total, then one line for each region that has finds.
+
+    region_counts is a list of (region, count), see services.museum.count_by_region.
+    """
+    total = 0
+    for _region, count in region_counts:
+        total += count
+
+    lines = [f"Музей игрока: {exhibits_text(total)}"]
+    for region, count in region_counts:
+        lines.append(f"{REGION_LABELS[region]} — {count}")
+    return "\n".join(lines)

@@ -148,6 +148,15 @@ async def random_artifact_by_rarity(db: aiosqlite.Connection, rarity: str) -> ai
     return await cursor.fetchone()
 
 
+async def get_published_artifact(db: aiosqlite.Connection, met_object_id: int) -> aiosqlite.Row | None:
+    """A published exhibit by ID, or None. Hidden exhibits are returned too (ФТ-20)."""
+    cursor = await db.execute(
+        "SELECT * FROM artifacts WHERE met_object_id = ? AND is_published = 1",
+        (met_object_id,),
+    )
+    return await cursor.fetchone()
+
+
 async def insert_artifact(
     db: aiosqlite.Connection,
     met_object_id: int,
@@ -197,6 +206,25 @@ async def add_find(db: aiosqlite.Connection, user_id: int, met_object_id: int, n
         (user_id, met_object_id, now.isoformat()),
     )
     return cursor.rowcount == 1
+
+
+async def user_finds(db: aiosqlite.Connection, user_id: int) -> list[aiosqlite.Row]:
+    """The player's museum: published exhibits, the oldest find first.
+
+    Hidden exhibits stay in the museum (ФТ-20). Only the published columns are read,
+    never the draft_* ones.
+    """
+    cursor = await db.execute(
+        """
+        SELECT a.met_object_id, a.title, a.region, a.rarity
+        FROM finds AS f
+        JOIN artifacts AS a ON a.met_object_id = f.met_object_id
+        WHERE f.user_id = ? AND a.is_published = 1
+        ORDER BY f.found_at, a.met_object_id
+        """,
+        (user_id,),
+    )
+    return list(await cursor.fetchall())
 
 
 # digs

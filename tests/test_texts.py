@@ -1,3 +1,5 @@
+import pytest
+
 from bot import texts
 
 ARTIFACT = {
@@ -64,3 +66,63 @@ def test_command_menus_have_no_admin():
     assert "start" not in texts.GROUP_COMMANDS
     for name in texts.PRIVATE_COMMANDS:
         assert name in texts.COMMAND_DESCRIPTIONS
+
+
+MUSEUM_ARTIFACT = dict(ARTIFACT, museum_url="https://www.metmuseum.org/art/collection/search/544442")
+
+
+def test_museum_card_caption_has_all_fields_and_the_link():
+    caption = texts.museum_card_caption(MUSEUM_ARTIFACT)
+    assert "<b>Сфинкс Хатшепсут</b>" in caption
+    assert "Датировка: ок. 1473–1458 гг. до н. э." in caption
+    assert "Регион: 🏺 Египет" in caption
+    assert "Редкость: Legendary" in caption
+    assert '<a href="https://www.metmuseum.org/art/collection/search/544442">Подробнее на сайте музея</a>' in caption
+
+
+def test_museum_card_caption_has_no_shovels_and_no_dig_hint():
+    caption = texts.museum_card_caption(MUSEUM_ARTIFACT)
+    assert "лопаток" not in caption
+    assert "/dig" not in caption
+
+
+def test_museum_card_caption_without_date_has_no_date_line():
+    caption = texts.museum_card_caption(dict(MUSEUM_ARTIFACT, object_date=None))
+    assert "Датировка" not in caption
+
+
+def test_museum_card_caption_escapes_title():
+    caption = texts.museum_card_caption(dict(MUSEUM_ARTIFACT, title="A <i>B</i>"))
+    assert "A &lt;i&gt;B&lt;/i&gt;" in caption
+
+
+def test_museum_region_header():
+    assert texts.museum_region_header("greece", 1) == "🏛 Греция (1)"
+    assert texts.museum_region_header("greece", 9, continued=True) == "🏛 Греция (продолжение)"
+
+
+@pytest.mark.parametrize(
+    "count, expected",
+    [
+        (0, "0 экспонатов"),
+        (1, "1 экспонат"),
+        (2, "2 экспоната"),
+        (4, "4 экспоната"),
+        (5, "5 экспонатов"),
+        (11, "11 экспонатов"),
+        (12, "12 экспонатов"),
+        (14, "14 экспонатов"),
+        (21, "21 экспонат"),
+        (22, "22 экспоната"),
+        (25, "25 экспонатов"),
+        (101, "101 экспонат"),
+        (111, "111 экспонатов"),
+    ],
+)
+def test_exhibits_text_uses_the_right_word_form(count, expected):
+    assert texts.exhibits_text(count) == expected
+
+
+def test_museum_group_summary_matches_the_example():
+    summary = texts.museum_group_summary([("egypt", 3), ("greece", 1)])
+    assert summary == "Музей игрока: 4 экспоната\n🏺 Египет — 3\n🏛 Греция — 1"

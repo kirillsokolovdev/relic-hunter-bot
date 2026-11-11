@@ -9,7 +9,7 @@ from aiogram.types import BotCommand, BotCommandScopeAllGroupChats, BotCommandSc
 
 from bot import repository
 from bot.config import load_config
-from bot.handlers import fallback, player
+from bot.handlers import fallback, museum, player
 from bot.jokes import load_jokes
 from bot.middlewares import UserMiddleware
 from bot.paths import COLLAPSE_IMAGE, IMAGES_DIR
@@ -52,7 +52,11 @@ async def main() -> None:
     if config.unlimited_user_ids:
         logging.warning("Unlimited shovels for users: %s", sorted(config.unlimited_user_ids))
 
+    museum.router.message.middleware(UserMiddleware())
     player.router.message.middleware(UserMiddleware())
+    # The museum router goes before the player router, so «/start a<id>» opens a card
+    # and does not show the greeting.
+    dispatcher.include_router(museum.router)
     dispatcher.include_router(player.router)
     # The fallback router must be the last one.
     dispatcher.include_router(fallback.router)
