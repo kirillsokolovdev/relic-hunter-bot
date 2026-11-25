@@ -126,3 +126,25 @@ def test_exhibits_text_uses_the_right_word_form(count, expected):
 def test_museum_group_summary_matches_the_example():
     summary = texts.museum_group_summary([("egypt", 3), ("greece", 1)])
     assert summary == "Музей игрока: 4 экспоната\n🏺 Египет — 3\n🏛 Греция — 1"
+
+
+# ---------- admin ----------
+
+
+def test_admin_welcome_text_shows_moscow_time_and_counters():
+    from datetime import datetime, timezone
+
+    expires_at = datetime(2026, 11, 15, 11, 30, tzinfo=timezone.utc)
+    counters = {"total": 60, "unpublished": 2, "hidden": 1, "with_draft": 3}
+    text = texts.admin_welcome_text(expires_at, counters)
+    # 11:30 UTC is 14:30 in Moscow
+    assert "15.11.2026 14:30 (МСК)" in text
+    assert "Экспонатов в каталоге: 60" in text
+    assert "Неопубликованных: 2" in text
+    assert "Скрытых: 1" in text
+    assert "С черновиком: 3" in text
+    assert texts.SEND_ID_HINT in text
+
+
+def test_wrong_password_text():
+    assert texts.wrong_password_text(2) == "Неверный пароль. Осталось попыток: 2"

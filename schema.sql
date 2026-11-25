@@ -14,8 +14,8 @@ CREATE TABLE IF NOT EXISTS artifacts (
     met_object_id INTEGER PRIMARY KEY,
     -- Published version that players see
     title         TEXT    NOT NULL,
-    region        TEXT    NOT NULL CHECK (region IN ('egypt', 'greece', 'rome', 'mesopotamia')),
-    rarity        TEXT    NOT NULL CHECK (rarity IN ('common', 'rare', 'legendary')),
+    region        TEXT    CHECK (region IN ('egypt', 'greece', 'rome', 'mesopotamia')),
+    rarity        TEXT    CHECK (rarity IN ('common', 'rare', 'legendary')),
     object_date   TEXT,
     image_url     TEXT    NOT NULL,
     museum_url    TEXT    NOT NULL,
@@ -27,7 +27,11 @@ CREATE TABLE IF NOT EXISTS artifacts (
     draft_region  TEXT    CHECK (draft_region IN ('egypt', 'greece', 'rome', 'mesopotamia')),
     draft_rarity  TEXT    CHECK (draft_rarity IN ('common', 'rare', 'legendary')),
     added_at      TEXT    NOT NULL,
-    updated_at    TEXT    NOT NULL
+    updated_at    TEXT    NOT NULL,
+    department    TEXT,
+    date_untranslated INTEGER NOT NULL DEFAULT 0,
+    revision      INTEGER NOT NULL DEFAULT 0,
+    CHECK (is_published = 0 OR (region IS NOT NULL AND rarity IS NOT NULL))
 );
 
 CREATE TABLE IF NOT EXISTS finds (
@@ -48,6 +52,11 @@ CREATE TABLE IF NOT EXISTS digs (
 CREATE TABLE IF NOT EXISTS admin_sessions (
     telegram_id INTEGER PRIMARY KEY,
     expires_at  TEXT    NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS admin_credentials (
+    id          INTEGER PRIMARY KEY CHECK (id = 1),
+    fingerprint TEXT    NOT NULL
 );
 
 -- A log: no primary key, rows are only added and counted.

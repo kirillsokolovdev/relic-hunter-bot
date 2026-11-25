@@ -1,5 +1,7 @@
 """/museum, the button from a group and the exhibit cards opened from the museum list."""
 
+from pathlib import Path
+
 import aiosqlite
 from aiogram import F, Router
 from aiogram.filters import Command, CommandObject, CommandStart
@@ -17,10 +19,7 @@ async def send(message: Message, text: str) -> None:
     The link preview is off: the list is full of t.me links.
     """
     no_preview = LinkPreviewOptions(is_disabled=True)
-    if message.chat.type == "private":
-        await message.answer(text, link_preview_options=no_preview)
-    else:
-        await message.reply(text, link_preview_options=no_preview)
+    await media.send_text(message, text, link_preview_options=no_preview)
 
 
 async def send_full_museum(message: Message, db: aiosqlite.Connection) -> None:
@@ -45,7 +44,7 @@ async def send_group_summary(message: Message, db: aiosqlite.Connection) -> None
     bot_info = await message.bot.me()
     summary = texts.museum_group_summary(museum.count_by_region(finds))
     keyboard = keyboards.open_museum_keyboard(bot_info.username)
-    await message.reply(summary, reply_markup=keyboard)
+    await media.send_text(message, summary, reply_markup=keyboard)
 
 
 @router.message(Command("museum"))
@@ -67,12 +66,15 @@ async def open_museum(message: Message, db: aiosqlite.Connection) -> None:
 # If the payload does not look like a<digits>, this handler does not match
 # and the player gets the usual greeting from player.start_command.
 @router.message(CommandStart(deep_link=True, magic=F.args.regexp(r"^a\d+$")), F.chat.type == "private")
-async def open_card(message: Message, command: CommandObject, db: aiosqlite.Connection) -> None:
-    met_object_id = int(command.args[1:])
-    artifact = await repository.get_published_artifact(db, met_object_id)
+async def open_card(message: Message, command: CommandObject, db: aiosqlite.Connection, images_dir: Path) -> None:
+    digits = command.args[1:].lstrip("0")
+    met_object_id = int(digits) if 0 < len(digits) <= 19 else 0
+    artifact = None
+    if 0 < met_object_id <= 2**63 - 1:
+        artifact = await repository.get_published_artifact(db, met_object_id)
     if artifact is None:
         await message.answer(texts.ARTIFACT_NOT_FOUND_TEXT)
         return
 
     caption = texts.museum_card_caption(artifact)
-    await media.send_artifact_photo(message, db, artifact, caption)
+    await media.send_artifact_photo(message, db, images_dir, artifact, caption)

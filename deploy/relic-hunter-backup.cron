@@ -1,0 +1,2 @@
+# /etc/cron.d/relic-hunter-backup, 03:00 UTC on a server configured to use UTC
+0 3 * * * relic-hunter /bin/bash /opt/relic-hunter/scripts/backup.sh /var/lib/relic-hunter/bot.db /var/lib/relic-hunter/backups

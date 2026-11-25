@@ -1,5 +1,7 @@
 """Game rules. They are the same for every player and the admin cannot change them (SOW 1.1, item 11)."""
 
+from datetime import timedelta, timezone
+
 # Shovels (ФТ-05, ФТ-06)
 MAX_SHOVELS = 10
 SHOVEL_REGEN_MINUTES = 30
@@ -53,3 +55,16 @@ RARITY_LABELS = {
     "rare": "Rare",
     "legendary": "Legendary",
 }
+
+# Admin login (ФТ-25, ФТ-26)
+ADMIN_SESSION_HOURS = 24
+# 3 wrong passwords within 60 minutes block login for 60 minutes
+MAX_LOGIN_FAILURES = 3
+LOGIN_WINDOW_MINUTES = 60
+LOCKOUT_MINUTES = 60
+# The bot waits for the password this long after /admin (PLAN.md, issue 11)
+PASSWORD_WAIT_MINUTES = 5
+
+# Times are stored in UTC and shown in Moscow time (PLAN.md, issue 14).
+# Moscow has no summer time, so a fixed +3 hours is enough.
+MOSCOW_TZ = timezone(timedelta(hours=3))

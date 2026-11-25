@@ -9,31 +9,112 @@
     "museum_url": "https://www.metmuseum.org/art/collection/search/548974"
   },
   {
-    "met_object_id": 328761,
-    "title": "Цилиндрическая печать",
-    "region": "mesopotamia",
+    "met_object_id": 329823,
+    "title": "Чаша с рыбами и лотосами",
+    "region": "egypt",
     "rarity": "common",
-    "object_date": "ок. XVIII–XVI вв. до н. э.",
-    "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DP-12499-011.jpg",
-    "museum_url": "https://www.metmuseum.org/art/collection/search/328761"
+    "object_date": "ок. 1550–1300 гг. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/eg/web-large/LC-2021_41_55_EGDP031888.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/329823"
   },
   {
-    "met_object_id": 251350,
-    "title": "Мраморный портрет молодой женщины",
-    "region": "rome",
-    "rarity": "rare",
-    "object_date": "150–175 гг. н. э.",
-    "image_url": "https://images.metmuseum.org/CRDImages/gr/web-large/DP331280.jpg",
-    "museum_url": "https://www.metmuseum.org/art/collection/search/251350"
+    "met_object_id": 329827,
+    "title": "Маленький сосуд с выступами для подвешивания",
+    "region": "egypt",
+    "rarity": "common",
+    "object_date": "ок. 3100–2650 гг. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/eg/web-large/LC-2021_41_59_EGDP032107.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/329827"
   },
   {
-    "met_object_id": 255695,
-    "title": "Бронзовая статуэтка Артемиды",
-    "region": "greece",
+    "met_object_id": 544047,
+    "title": "Косметическая ложечка в виде рыбы с кувшинками",
+    "region": "egypt",
+    "rarity": "common",
+    "object_date": "ок. 1550–1300 гг. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/eg/web-large/17.190.1966_EGDP017771.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/544047"
+  },
+  {
+    "met_object_id": 544850,
+    "title": "Деревянный гребень",
+    "region": "egypt",
+    "rarity": "common",
+    "object_date": "ок. 1550–1458 гг. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/eg/web-large/DP116092.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/544850"
+  },
+  {
+    "met_object_id": 544843,
+    "title": "Корзина из пальмовых листьев",
+    "region": "egypt",
+    "rarity": "common",
+    "object_date": "ок. 1525–1504 гг. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/eg/web-large/DP228255.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/544843"
+  },
+  {
+    "met_object_id": 544866,
+    "title": "Зеркало",
+    "region": "egypt",
+    "rarity": "common",
+    "object_date": "ок. 1560–1525 гг. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/eg/web-large/43-12_26.7.835b_front_ED.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/544866"
+  },
+  {
+    "met_object_id": 544304,
+    "title": "Печать в виде мальчика",
+    "region": "egypt",
+    "rarity": "common",
+    "object_date": "ок. 1981–1640 гг. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/eg/web-large/DP330297.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/544304"
+  },
+  {
+    "met_object_id": 544069,
+    "title": "Гиря в виде газели весом в три дебена",
+    "region": "egypt",
+    "rarity": "common",
+    "object_date": "ок. 1386–1347 гг. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/eg/web-large/DT226230.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/544069"
+  },
+  {
+    "met_object_id": 544144,
+    "title": "Золотое ожерелье девочки Мит",
+    "region": "egypt",
     "rarity": "rare",
-    "object_date": "III–I вв. до н. э.",
-    "image_url": "https://images.metmuseum.org/CRDImages/gr/web-large/DP20840.jpg",
-    "museum_url": "https://www.metmuseum.org/art/collection/search/255695"
+    "object_date": "ок. 2051–2030 гг. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/eg/web-large/22.3.320.JPG",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/544144"
+  },
+  {
+    "met_object_id": 544769,
+    "title": "Золотое филигранное ожерелье царицы Таусерт",
+    "region": "egypt",
+    "rarity": "rare",
+    "object_date": "ок. 1214–1200 гг. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/eg/web-large/30.8.66_EGDP010684.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/544769"
+  },
+  {
+    "met_object_id": 544118,
+    "title": "Статуэтка кошки с полостью для мумии",
+    "region": "egypt",
+    "rarity": "rare",
+    "object_date": "332–30 гг. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/eg/web-large/DP-38628-001.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/544118"
+  },
+  {
+    "met_object_id": 544232,
+    "title": "Нагрудное украшение и ожерелье Ситхатхорюнет",
+    "region": "egypt",
+    "rarity": "rare",
+    "object_date": "ок. 1887–1878 гг. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/eg/web-large/DT531.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/544232"
   },
   {
     "met_object_id": 544442,
@@ -45,6 +126,402 @@
     "museum_url": "https://www.metmuseum.org/art/collection/search/544442"
   },
   {
+    "met_object_id": 544227,
+    "title": "Бегемот «Уильям»",
+    "region": "egypt",
+    "rarity": "legendary",
+    "object_date": "ок. 1961–1878 гг. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/eg/web-large/DP248993.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/544227"
+  },
+  {
+    "met_object_id": 241808,
+    "title": "Терракотовый светильник",
+    "region": "greece",
+    "rarity": "common",
+    "object_date": "середина II – I в. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/gr/web-large/DP-22527-182.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/241808"
+  },
+  {
+    "met_object_id": 246735,
+    "title": "Мегарская терракотовая чаша",
+    "region": "greece",
+    "rarity": "common",
+    "object_date": "ок. II – середины I в. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/gr/web-large/DP1294.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/246735"
+  },
+  {
+    "met_object_id": 247193,
+    "title": "Коринфский арибалл для масла",
+    "region": "greece",
+    "rarity": "common",
+    "object_date": "ок. 595–570 гг. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/gr/web-large/DP119907.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/247193"
+  },
+  {
+    "met_object_id": 247196,
+    "title": "Ойнохоя с крышкой",
+    "region": "greece",
+    "rarity": "common",
+    "object_date": "ок. 590–570 гг. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/gr/web-large/DP119910.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/247196"
+  },
+  {
+    "met_object_id": 247236,
+    "title": "Аттическая амфора",
+    "region": "greece",
+    "rarity": "common",
+    "object_date": "ок. 510 г. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/gr/web-large/DP228150.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/247236"
+  },
+  {
+    "met_object_id": 247278,
+    "title": "Аттический арибалл для масла",
+    "region": "greece",
+    "rarity": "common",
+    "object_date": "ок. 510 г. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/gr/web-large/DP-18925-001.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/247278"
+  },
+  {
+    "met_object_id": 247310,
+    "title": "Лекиф",
+    "region": "greece",
+    "rarity": "common",
+    "object_date": "ок. 480–470 гг. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/gr/web-large/061021146.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/247310"
+  },
+  {
+    "met_object_id": 247352,
+    "title": "Аттическая ойнохоя",
+    "region": "greece",
+    "rarity": "common",
+    "object_date": "ок. 440 г. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/gr/web-large/197700.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/247352"
+  },
+  {
+    "met_object_id": 247918,
+    "title": "Коринфский арибалл для благовоний",
+    "region": "greece",
+    "rarity": "common",
+    "object_date": "VII в. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/gr/web-large/3823edited2.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/247918"
+  },
+  {
+    "met_object_id": 255695,
+    "title": "Бронзовая статуэтка Артемиды",
+    "region": "greece",
+    "rarity": "rare",
+    "object_date": "III–I вв. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/gr/web-large/DP20840.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/255695"
+  },
+  {
+    "met_object_id": 242880,
+    "title": "Золотая серьга с головой быка",
+    "region": "greece",
+    "rarity": "rare",
+    "object_date": "IV–III вв. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/gr/web-large/DP135943.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/242880"
+  },
+  {
+    "met_object_id": 242959,
+    "title": "Золотая булавка с навершием в виде граната",
+    "region": "greece",
+    "rarity": "rare",
+    "object_date": "VII–VI вв. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/gr/web-large/DP-40186-001.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/242959"
+  },
+  {
+    "met_object_id": 247506,
+    "title": "Терракотовая статуэтка женщины",
+    "region": "greece",
+    "rarity": "rare",
+    "object_date": "III в. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/gr/web-large/2534edited.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/247506"
+  },
+  {
+    "met_object_id": 247964,
+    "title": "Волютный кратер для смешивания вина с водой",
+    "region": "greece",
+    "rarity": "legendary",
+    "object_date": "ок. 450 г. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/gr/web-large/DP116941.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/247964"
+  },
+  {
+    "met_object_id": 248904,
+    "title": "Терракотовый кратер",
+    "region": "greece",
+    "rarity": "legendary",
+    "object_date": "ок. 750–735 гг. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/gr/web-large/DP-42350-001.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/248904"
+  },
+  {
+    "met_object_id": 239675,
+    "title": "Стеклянный сосуд",
+    "region": "rome",
+    "rarity": "common",
+    "object_date": "II–III вв. н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/gr/web-large/DP155094.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/239675"
+  },
+  {
+    "met_object_id": 239723,
+    "title": "Стеклянный кувшин",
+    "region": "rome",
+    "rarity": "common",
+    "object_date": "II–III вв. н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/gr/web-large/DP108767.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/239723"
+  },
+  {
+    "met_object_id": 239739,
+    "title": "Стеклянная булавка",
+    "region": "rome",
+    "rarity": "common",
+    "object_date": "I–IV вв. н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/gr/web-large/DP108880.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/239739"
+  },
+  {
+    "met_object_id": 239754,
+    "title": "Стеклянный флакон для благовоний",
+    "region": "rome",
+    "rarity": "common",
+    "object_date": "II–III вв. н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/gr/web-large/DP108906.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/239754"
+  },
+  {
+    "met_object_id": 239871,
+    "title": "Стеклянный масляный светильник",
+    "region": "rome",
+    "rarity": "common",
+    "object_date": "ок. второй половины I в. н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/gr/web-large/DP141533.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/239871"
+  },
+  {
+    "met_object_id": 239898,
+    "title": "Стеклянная ложка",
+    "region": "rome",
+    "rarity": "common",
+    "object_date": "IV в. н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/gr/web-large/DP-40769-002.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/239898"
+  },
+  {
+    "met_object_id": 239917,
+    "title": "Стеклянная игральная кость",
+    "region": "rome",
+    "rarity": "common",
+    "object_date": "I–II вв. н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/gr/web-large/DP124933.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/239917"
+  },
+  {
+    "met_object_id": 239972,
+    "title": "Терракотовая чаша",
+    "region": "rome",
+    "rarity": "common",
+    "object_date": "I в. н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/gr/web-large/DP1422.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/239972"
+  },
+  {
+    "met_object_id": 241625,
+    "title": "Терракотовый масляный светильник",
+    "region": "rome",
+    "rarity": "common",
+    "object_date": "конец I – начало II в. н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/gr/web-large/DP-22527-115.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/241625"
+  },
+  {
+    "met_object_id": 251350,
+    "title": "Мраморный портрет молодой женщины",
+    "region": "rome",
+    "rarity": "rare",
+    "object_date": "150–175 гг. н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/gr/web-large/DP331280.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/251350"
+  },
+  {
+    "met_object_id": 243646,
+    "title": "Золотое кольцо с сердоликом и изображением Немезиды",
+    "region": "rome",
+    "rarity": "rare",
+    "object_date": "I – начало III в. н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/gr/web-large/DP-22901-001.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/243646"
+  },
+  {
+    "met_object_id": 243674,
+    "title": "Золотое кольцо с гранатом",
+    "region": "rome",
+    "rarity": "rare",
+    "object_date": "II в. н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/gr/web-large/DP-37815-001.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/243674"
+  },
+  {
+    "met_object_id": 248852,
+    "title": "Бронзовый портретный бюст мужчины",
+    "region": "rome",
+    "rarity": "rare",
+    "object_date": "ок. 50 г. до н. э. – 54 г. н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/gr/web-large/DP337800.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/248852"
+  },
+  {
+    "met_object_id": 239584,
+    "title": "Мраморный саркофаг с гирляндами",
+    "region": "rome",
+    "rarity": "legendary",
+    "object_date": "ок. 200–225 гг. н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/gr/web-large/DP140135.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/239584"
+  },
+  {
+    "met_object_id": 247117,
+    "title": "Бронзовая статуя императора Требониана Галла",
+    "region": "rome",
+    "rarity": "legendary",
+    "object_date": "251–253 гг. н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/gr/web-large/DP138716.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/247117"
+  },
+  {
+    "met_object_id": 328761,
+    "title": "Цилиндрическая печать",
+    "region": "mesopotamia",
+    "rarity": "common",
+    "object_date": "ок. XVIII–XVI вв. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DP-12499-011.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/328761"
+  },
+  {
+    "met_object_id": 321383,
+    "title": "Печать-пуговица с символами богов",
+    "region": "mesopotamia",
+    "rarity": "common",
+    "object_date": "конец VIII – VII в. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DP-32778-001.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/321383"
+  },
+  {
+    "met_object_id": 321504,
+    "title": "Гиря с надписью",
+    "region": "mesopotamia",
+    "rarity": "common",
+    "object_date": "ок. IX–VIII вв. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DP-32020-001.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/321504"
+  },
+  {
+    "met_object_id": 321701,
+    "title": "Клинописная табличка с налоговой распиской",
+    "region": "mesopotamia",
+    "rarity": "common",
+    "object_date": "ок. 1634 г. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/ME86_11_104.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/321701"
+  },
+  {
+    "met_object_id": 322395,
+    "title": "Сосуд с поясом изображений животных",
+    "region": "mesopotamia",
+    "rarity": "common",
+    "object_date": "ок. 2500–1900 гг. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DP-31255-001.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/322395"
+  },
+  {
+    "met_object_id": 322522,
+    "title": "Бронзовая булавка",
+    "region": "mesopotamia",
+    "rarity": "common",
+    "object_date": "ок. 2000–1785 гг. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DP-38029-001.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/322522"
+  },
+  {
+    "met_object_id": 324049,
+    "title": "Фрагмент модели колесницы с изображением Шамаша",
+    "region": "mesopotamia",
+    "rarity": "common",
+    "object_date": "ок. 2000–1600 гг. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DP-17428-001.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/324049"
+  },
+  {
+    "met_object_id": 324133,
+    "title": "Модель кровати",
+    "region": "mesopotamia",
+    "rarity": "common",
+    "object_date": "ок. 1900–1600 гг. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DP-15621-002.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/324133"
+  },
+  {
+    "met_object_id": 324832,
+    "title": "Модель плоско-выпуклого кирпича",
+    "region": "mesopotamia",
+    "rarity": "common",
+    "object_date": "ок. 2112–2004 гг. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DP270685.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/324832"
+  },
+  {
+    "met_object_id": 322903,
+    "title": "Золотой головной убор",
+    "region": "mesopotamia",
+    "rarity": "rare",
+    "object_date": "ок. 2600–2500 гг. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DP226592.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/322903"
+  },
+  {
+    "met_object_id": 323735,
+    "title": "Статуя молящегося мужчины",
+    "region": "mesopotamia",
+    "rarity": "rare",
+    "object_date": "ок. 2900–2600 гг. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DP-39988-001.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/323735"
+  },
+  {
+    "met_object_id": 329072,
+    "title": "Статуя Гудеа",
+    "region": "mesopotamia",
+    "rarity": "rare",
+    "object_date": "ок. 2090 г. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DP-23786-001.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/329072"
+  },
+  {
+    "met_object_id": 321613,
+    "title": "Ассирийская рельефная панель",
+    "region": "mesopotamia",
+    "rarity": "rare",
+    "object_date": "ок. 883–859 гг. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DP355692.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/321613"
+  },
+  {
     "met_object_id": 322608,
     "title": "Крылатый бык с головой человека (ламассу)",
     "region": "mesopotamia",
@@ -52,5 +529,14 @@
     "object_date": "ок. 883–859 гг. до н. э.",
     "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DT879.jpg",
     "museum_url": "https://www.metmuseum.org/art/collection/search/322608"
+  },
+  {
+    "met_object_id": 322585,
+    "title": "Панно с шагающим львом",
+    "region": "mesopotamia",
+    "rarity": "legendary",
+    "object_date": "ок. 604–562 гг. до н. э.",
+    "image_url": "https://images.metmuseum.org/CRDImages/an/web-large/DT891.jpg",
+    "museum_url": "https://www.metmuseum.org/art/collection/search/322585"
   }
 ]

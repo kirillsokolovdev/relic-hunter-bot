@@ -1,0 +1,19 @@
+[Unit]
+Description=Relic Hunter Telegram bot
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=relic-hunter
+Group=relic-hunter
+WorkingDirectory=/opt/relic-hunter
+EnvironmentFile=/etc/relic-hunter.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/relic-hunter/.venv/bin/python -m bot.main
+Restart=always
+RestartSec=5
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

@@ -1,5 +1,7 @@
 from datetime import datetime, timedelta, timezone
 
+import pytest
+from aiogram.filters import CommandObject
 from aiogram.types import InlineKeyboardMarkup, User
 
 from bot import keyboards, repository, texts
@@ -309,3 +311,10 @@ async def test_start_museum_for_a_player_with_no_finds_suggests_dig(db):
     await museum_handlers.open_museum(message, db)
 
     assert message.calls == [("answer", texts.EMPTY_MUSEUM_TEXT, None)]
+
+
+@pytest.mark.parametrize("digits", ["0", str(2**63), "9" * 63])
+async def test_start_artifact_rejects_ids_outside_sqlite_range(db, tmp_path, digits):
+    message = FakeMessage("private")
+    await museum_handlers.open_card(message, CommandObject(command="start", args=f"a{digits}"), db, tmp_path)
+    assert message.calls == [("answer", texts.ARTIFACT_NOT_FOUND_TEXT, None)]

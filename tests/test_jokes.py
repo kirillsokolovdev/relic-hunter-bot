@@ -8,8 +8,8 @@ from bot.paths import COLLAPSE_IMAGE, IMAGES_DIR
 
 def test_jokes_file_loads():
     jokes = load_jokes()
-    # 4 placeholder jokes for now; ФТ-15 asks for at least 10 after the content task (M7).
-    assert len(jokes) == 4
+    assert len(jokes) >= 10
+    assert len({joke["image"] for joke in jokes}) == len(jokes)
     for joke in jokes:
         assert joke["text"].strip() != ""
 

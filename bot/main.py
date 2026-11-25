@@ -5,14 +5,16 @@ import logging
 
 from aiogram import Bot, Dispatcher
 from aiogram.client.default import DefaultBotProperties
+from aiogram.fsm.storage.memory import SimpleEventIsolation
 from aiogram.types import BotCommand, BotCommandScopeAllGroupChats, BotCommandScopeAllPrivateChats
 
 from bot import repository
 from bot.config import load_config
-from bot.handlers import fallback, museum, player
+from bot.handlers import admin, fallback, museum, player
 from bot.jokes import load_jokes
 from bot.middlewares import UserMiddleware
-from bot.paths import COLLAPSE_IMAGE, IMAGES_DIR
+from bot.paths import COLLAPSE_IMAGE, IMAGES_DIR, artifact_images_dir
+from bot.services import admin_auth
 from bot.texts import COMMAND_DESCRIPTIONS, GROUP_COMMANDS, PRIVATE_COMMANDS
 
 
@@ -37,23 +39,24 @@ async def main() -> None:
     if not (IMAGES_DIR / COLLAPSE_IMAGE).exists():
         raise RuntimeError(f"Collapse picture not found: {IMAGES_DIR / COLLAPSE_IMAGE}")
 
-    db = await repository.connect(config.db_path)
-    await repository.create_tables(db)
-
     bot = Bot(token=config.bot_token, default=DefaultBotProperties(parse_mode="HTML"))
-    dispatcher = Dispatcher()
+    dispatcher = Dispatcher(events_isolation=SimpleEventIsolation())
     # Handlers can get these as "db", "jokes" and "config" arguments.
-    dispatcher["db"] = db
     dispatcher["jokes"] = jokes
     dispatcher["config"] = config
+    dispatcher["images_dir"] = artifact_images_dir(config.db_path)
 
     if config.dev_unlimited_shovels:
         logging.warning("DEV_UNLIMITED_SHOVELS is on: every player has unlimited shovels!")
     if config.unlimited_user_ids:
         logging.warning("Unlimited shovels for users: %s", sorted(config.unlimited_user_ids))
+    if config.admin_password_hash == "":
+        logging.warning("ADMIN_PASSWORD_HASH is not set: nobody can log in as admin. See scripts/set_admin_password.py")
 
     museum.router.message.middleware(UserMiddleware())
     player.router.message.middleware(UserMiddleware())
+    # The admin router goes first: it catches the password and the admin menu buttons.
+    dispatcher.include_router(admin.router)
     # The museum router goes before the player router, so «/start a<id>» opens a card
     # and does not show the greeting.
     dispatcher.include_router(museum.router)
@@ -61,7 +64,11 @@ async def main() -> None:
     # The fallback router must be the last one.
     dispatcher.include_router(fallback.router)
 
+    db = await repository.connect(config.db_path)
     try:
+        await repository.create_tables(db)
+        await admin_auth.sync_credentials(db, config.admin_password_hash)
+        dispatcher["db"] = db
         await set_command_menus(bot)
         await dispatcher.start_polling(bot)
     finally:

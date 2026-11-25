@@ -56,7 +56,7 @@ def load_config() -> Config:
     if bot_token == "":
         raise RuntimeError("BOT_TOKEN is not set. Copy .env.example to .env and fill it in.")
 
-    # The password hash is needed only from M4 (admin login).
+    # bcrypt hash of the admin password (ФТ-22). Empty means admin login is impossible.
     admin_password_hash = os.getenv("ADMIN_PASSWORD_HASH", "")
     db_path = get_db_path()
 
