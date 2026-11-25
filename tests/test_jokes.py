@@ -8,7 +8,7 @@ from bot.paths import COLLAPSE_IMAGE, IMAGES_DIR
 
 def test_jokes_file_loads():
     jokes = load_jokes()
-    assert len(jokes) >= 10
+    assert len(jokes) == 4
     assert len({joke["image"] for joke in jokes}) == len(jokes)
     for joke in jokes:
         assert joke["text"].strip() != ""

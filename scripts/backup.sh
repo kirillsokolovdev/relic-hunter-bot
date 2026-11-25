@@ -10,6 +10,7 @@ fi
 
 database=$1
 backup_dir=$2
+seed_photos_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)/data/artifact_images"
 mkdir -p "$backup_dir"
 staging=$(mktemp -d "$backup_dir/.relic-XXXXXXXX")
 trap 'rm -rf -- "$staging"' EXIT
@@ -24,7 +25,11 @@ trap 'rm -rf -- "$staging"' EXIT
     mkdir catalog.db.media
     sqlite3 -readonly catalog.db 'SELECT met_object_id FROM artifacts' |
         while IFS= read -r object_id; do
-            if ! cp -- "${database}.media/${object_id}.jpg" catalog.db.media/; then
+            photo="${database}.media/${object_id}.jpg"
+            if [[ ! -f $photo ]]; then
+                photo="$seed_photos_dir/${object_id}.jpg"
+            fi
+            if ! cp -- "$photo" catalog.db.media/; then
                 rm -f -- "catalog.db.media/${object_id}.jpg"
                 printf '%s\n' "$object_id" >> missing-media.txt
             fi

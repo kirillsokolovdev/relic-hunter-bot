@@ -16,7 +16,7 @@ from aiogram.exceptions import TelegramBadRequest, TelegramRetryAfter
 from aiogram.types import FSInputFile, Message
 
 from bot import repository
-from bot.paths import IMAGES_DIR
+from bot.paths import IMAGES_DIR, SEED_PHOTOS_DIR
 from bot.services.artifact_images import photo_path
 
 # Picture file name -> Telegram file_id
@@ -57,6 +57,8 @@ async def send_artifact_photo(
 
     object_id = artifact["met_object_id"]
     photo = photo_path(images_dir, object_id)
+    if not photo.is_file():
+        photo = photo_path(SEED_PHOTOS_DIR, object_id)
     if photo.is_file():
         try:
             sent = await _send_photo(message, FSInputFile(photo), caption, **options)

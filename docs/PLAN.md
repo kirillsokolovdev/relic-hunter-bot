@@ -93,7 +93,7 @@ Each milestone ends with something you can run or test.
 
 1. **M0 Scaffold**: `requirements.txt` (pinned), `.env.example`, `config.py`, `schema.sql`, `repository.py` (connect, create tables), `main.py` with `/help` only, and a pytest setup with a temporary-DB fixture. *Done when the bot answers `/help` and pytest runs.*
 2. **M1 Core logic, no Telegram**: `shovels.py`, `digging.py`, the repository functions for users, finds and digs, and unit tests (Formula №1 edge cases, outcome distribution with a seeded RNG, rarity fallback, duplicate find).
-3. **M2 Player commands**: `/start`, `/dig`, `/deep`, `/shovels`, `/help`, the UserMiddleware, `texts.py`, `media.py` with file_id caching, `jokes.json` with 4 jokes (10 or more in M7) plus the collapse image (placeholders are fine), command menus for both scopes, group behavior (reply, ignore other messages), and the private unknown-command fallback. A tiny temporary seed of about 6 artifacts.
+3. **M2 Player commands**: `/start`, `/dig`, `/deep`, `/shovels`, `/help`, the UserMiddleware, `texts.py`, `media.py` with file_id caching, `jokes.json` with 4 jokes plus the collapse image (placeholders are fine), command menus for both scopes, group behavior (reply, ignore other messages), and the private unknown-command fallback. A tiny temporary seed of about 6 artifacts.
 4. **M3 Museum**: `/museum` grouping and splitting by region, deep-link cards in the private chat.
 5. **M4 Admin login**: `set_admin_password.py`, `admin_auth.py` with tests, `/admin` flow, password deletion, lockout, sessions, reply menu, AdminMiddleware, expiry handling.
 6. **M5 Admin catalog editing**: `met_api.py`, `dates.py` with tests for every row of Table №14, `catalog.py` draft/publish/reset/hide logic with tests, card rendering for every Table №6 state, region and rarity submenus, rename flow, stale-card handling, department warning.
@@ -146,7 +146,7 @@ Only the changes for items 9 and 17 are listed here. The SOW stays in Russian an
 - **Table №10**, row `data/artifacts_seed.json`: «100 стартовых экспонатов» → «60».
 - **§8.2 «Смешные находки и обвал»** and the legal row of **Table №7**: the images are drawn by the executor (own work).
 - **ФТ-39**: region and rarity are exported with Russian labels. For unpublished artifacts, the current values are exported (they have no published version).
-- **New paragraph in §10 «Сроки и ресурсы»**: content preparation is an executor task. It covers selecting and translating 60 artifacts and drawing at least 10 joke images plus the collapse image. It starts the week of 2026-11-02, runs alongside development, and must be done by **2026-12-01** (the proposed date, before the «публикация» stage).
+- **New paragraph in §10 «Сроки и ресурсы»**: content preparation is an executor task. It covers selecting and translating 60 artifacts and drawing four joke images plus the collapse image. It starts the week of 2026-11-02, runs alongside development, and must be done by **2026-12-01** (the proposed date, before the «публикация» stage).
 
 Recording the other accepted decisions (items 1–8, 10–16, 18) in the SOW would be a separate edit, and only if you want it.
 

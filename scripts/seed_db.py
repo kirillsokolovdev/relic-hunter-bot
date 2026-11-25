@@ -47,20 +47,13 @@ async def seed_catalog(db, items, now) -> int:
     return added
 
 
-def install_seed_photos(items, images_dir: Path) -> None:
-    for item in items:
-        object_id = item["met_object_id"]
-        source = artifact_images.photo_path(SEED_PHOTOS_DIR, object_id)
-        destination = artifact_images.photo_path(images_dir, object_id)
-        if not destination.is_file():
-            artifact_images.install_photo(destination, source.read_bytes())
-
-
 async def backfill_photos(db, images_dir: Path) -> list[int]:
     failed = []
     for row in await repository.catalog_rows(db):
         object_id = row["met_object_id"]
         destination = artifact_images.photo_path(images_dir, object_id)
+        if artifact_images.photo_path(SEED_PHOTOS_DIR, object_id).is_file():
+            continue
         try:
             await artifact_images.fetch_photo(row["image_url"], destination)
         except (aiohttp.ClientError, TimeoutError, OSError, ValueError) as error:
@@ -73,7 +66,6 @@ async def main(backfill_media: bool) -> None:
     db_path = get_db_path()
     items = read_seed()
     images_dir = artifact_images_dir(db_path)
-    install_seed_photos(items, images_dir)
     db = await repository.connect(db_path)
     try:
         await repository.create_tables(db)
@@ -86,6 +78,6 @@ async def main(backfill_media: bool) -> None:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Seed the published starter catalog and install its photos.")
+    parser = argparse.ArgumentParser(description="Seed the published starter catalog.")
     parser.add_argument("--backfill-media", action="store_true", help="fetch missing photos for existing Met imports")
     asyncio.run(main(parser.parse_args().backfill_media))

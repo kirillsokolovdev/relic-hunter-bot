@@ -93,6 +93,22 @@ async def test_first_artifact_send_uses_local_photo_and_saves_file_id(db, images
     assert artifact["tg_file_id"] == "new_file_id"
 
 
+async def test_artifact_send_uses_bundled_photo_when_database_copy_is_missing(db, tmp_path, monkeypatch):
+    await add_artifact(db)
+    bundled = tmp_path / "bundled"
+    bundled.mkdir()
+    photo = bundled / "1.jpg"
+    photo.touch()
+    monkeypatch.setattr(media, "SEED_PHOTOS_DIR", bundled)
+    message = FakeMessage()
+
+    assert await media.send_artifact_photo(message, db, tmp_path / "db.media", await get_artifact(db), "caption")
+
+    [(method, upload, caption)] = message.calls
+    assert method == "answer_photo" and caption == "caption"
+    assert isinstance(upload, FSInputFile) and upload.path == photo
+
+
 async def test_saving_file_id_does_not_change_updated_at(db, images_dir):
     await add_artifact(db)
     before = (await get_artifact(db))["updated_at"]
