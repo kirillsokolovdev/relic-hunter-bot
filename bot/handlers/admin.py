@@ -1,9 +1,4 @@
-"""Admin panel: /admin, password, reply menu (С-5, С-10, ФТ-21 – ФТ-27).
-
-Works only in the private chat. In a group /admin gets no answer (ФТ-21).
-This router must be included first: it catches the password and the menu buttons
-before the other routers see them.
-"""
+"""Private admin handlers for sign-in, catalog editing, reports and logout."""
 
 from datetime import datetime, timedelta, timezone
 from pathlib import Path

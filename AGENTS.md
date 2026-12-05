@@ -4,29 +4,9 @@
 
 «Раскопки» is a Russian-language Telegram collector game. Players spend shovels to discover Metropolitan Museum artifacts and build personal collections across private and group chats.
 
-- [docs/SOW.md](docs/SOW.md) defines requirements and scenarios. References such as ФТ-xx, С-x, Э-x and А-x refer to that document.
-- [docs/PLAN.md](docs/PLAN.md) records milestones and decisions that clarify the SOW. Use the current code to determine what has shipped.
-- Player commands, museums, and private admin sign-in and logout are wired up. Admins can open or import Met exhibits by ID, edit and publish drafts, and hide or restore exhibits. The Catalog and Statistics buttons are placeholders for CSV export and the statistics report.
-- The starter data contains six exhibits and four jokes, plus a collapse image. The SOW requires 60 exhibits and at least 10 jokes. Deployment, backups, and load testing are planned milestones.
+See the [README](README.md) for setup and test commands, the [SOW](docs/SOW.md) for numbered requirements and scenarios, and the [release plan](docs/PLAN.md) for milestone status and design decisions.
 
-## Commands
-
-Run from the repository root with the project virtual environment active. The SOW specifies Python 3.11+. The commands below were checked locally with Python 3.13 and the pins in `requirements.txt`.
-
-```sh
-python -m pip install -r requirements.txt
-python scripts/seed_db.py
-python scripts/set_admin_password.py
-python -m bot.main
-python -m pytest
-python -m pytest tests/test_shovels.py::test_empty_stock_is_full_after_5_hours
-```
-
-- `seed_db.py` creates the schema and loads starter exhibits as published. It skips existing IDs. Set `DB_PATH` to a temporary path for smoke checks. The default is `relic_hunter.db`.
-- `set_admin_password.py` prompts twice and prints a bcrypt hash for `ADMIN_PASSWORD_HASH`. Treat its output as a credential.
-- `bot.main` requires `BOT_TOKEN` and starts Telegram long polling. A missing `ADMIN_PASSWORD_HASH` disables admin login. See `.env.example` for settings. Leave the existing `.env` untouched and keep credentials out of Git and tool output.
-- `UNLIMITED_SHOVELS_USER_IDS` accepts comma-separated Telegram IDs. `DEV_UNLIMITED_SHOVELS=1` bypasses spending for everyone. Both settings are for local testing and should stay disabled in production.
-- Pytest uses temporary SQLite databases and can run without a bot token or Telegram access.
+Leave the existing `.env` untouched. Keep the bot token and admin password hash out of Git and tool output. Use a temporary `DB_PATH` for seed checks and keep unlimited-shovel settings disabled in production.
 
 ## Architecture and conventions
 

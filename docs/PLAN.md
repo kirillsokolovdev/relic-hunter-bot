@@ -22,19 +22,6 @@ A dig recalculates the shovel balance, spends shovels, records any new find and 
 
 Catalog changes check the exhibit revision before writing. Stale cards are refreshed and the admin is asked to repeat the action. Telegram's cached photo ID does not change the revision.
 
-### Scenario map
-
-| SOW scenario | Current entry points and behavior |
-|---|---|
-| С-1, first launch | `player.start_command` sends the private welcome. `UserMiddleware` registers users on their first handled player or museum command |
-| С-2 and С-3, digging | `player.dig_command` and `player.deep_command` call `digging.dig`. The media helpers reply to the originating message in groups |
-| С-4, museum | `museum.show` sends the private list or group summary. `museum.open_museum` handles `/start museum`, and `museum.open_card` handles `/start a<ID>` |
-| С-5, sign-in | `admin.admin_command` checks lockout and existing sessions. `admin.password_entered` attempts to delete the message and calls `admin_auth.try_login` |
-| С-6 and С-7, catalog editing | `admin.exhibit_id` calls `catalog.open_exhibit`, which checks SQLite before fetching Met data and downloading the photo. `admin.card_action` and `admin.rename_exhibit` handle edits through `catalog.change` |
-| С-8, hide and restore | `catalog.change` changes visibility immediately and preserves existing finds |
-| С-9, CSV and statistics | `admin.export_catalog` sends the CSV from `catalog.export_csv`. `admin.show_stats` sends the report from `stats.summary` |
-| С-10, logout and expiry | `admin.logout` ends the session. On the first admin action after expiry, `AdminMiddleware` removes the session and the reply keyboard |
-
 ## 2. Milestones
 
 | Milestone | Status | Scope |
@@ -69,13 +56,14 @@ The numbers below match the existing references in the code.
 14. **Time.** Store UTC timestamps and use Moscow time for the session expiry display and CSV filename date. Statistics use rolling seven-day and 24-hour windows.
 15. **Rate limits.** Retry group responses after Telegram's requested delay. Check the SOW latency targets in an unthrottled run and test delayed delivery separately.
 16. **Message deletion.** Attempt to delete a password message immediately and ask the admin to remove it manually if Telegram rejects the deletion. During a rename, send the updated card even if Telegram rejects deletion of one of the old messages.
-17. **Content.** Ship 60 starting exhibits, four illustrated jokes and one collapse illustration. The content milestone deadline remains in SOW §10.
+17. **Content.** Ship 60 starting exhibits, four illustrated jokes and one collapse illustration. Commit `6614a4c` revised ФТ-15 from at least ten jokes to four. The content milestone deadline remains in SOW §10.
 18. **Registration and visibility.** Count `/help` as a game command for registration. Refresh the username and last-seen time on handled player commands. The hide and restore actions apply to published exhibits.
 
 ## 4. Open review findings
 
 | Priority | Remaining work |
 |---|---|
+| P2 | Clarify ФТ-24 for a password reply received after the five-minute prompt expires. The handler currently ignores the reply and leaves the message in the chat. |
 | P2 | Make the password script reject slash-prefixed passwords. The login handler treats them as commands and leaves the message in the chat. |
 | P2 | Handle group commands sent on behalf of a chat before registering or spending for a synthetic Telegram sender. This currently lets anonymous senders share a shovel balance and collection. |
 | P2 | Deliver a committed dig result if the original group message disappears before a delayed reply. A local simulation left the shovel spent and the result undelivered. |
@@ -93,7 +81,7 @@ The numbers below match the existing references in the code.
 
 - Deploy to the VPS and verify automatic recovery within five minutes of stopping the process. Confirm that cron produces three daily snapshots and restore one on a test instance.
 - Run С-1–С-10 in Telegram on iOS, Android, Desktop and Web. Use two accounts and a group to check group replies, individual balances and museums, and all private admin controls.
-- Measure end-to-end latency with 20 concurrent players. Separately check delayed group responses after rate limiting.
+- Measure end-to-end latency with 20 concurrent players in an unthrottled run. Allow up to two seconds for digs and three seconds for other responses. Separately check delayed group responses after rate limiting.
 - With Met API and CDN access unavailable, check the first send from a local JPEG with an empty Telegram photo ID, the next send using the cached ID, and the error shown when importing a new exhibit.
 - Verify that group `/admin` receives no reply, admin buttons require a valid private session, and a lockout survives restart. Review the logs and database for password or arbitrary message text.
 - Complete the image source checks in SOW Table №7.

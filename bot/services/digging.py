@@ -41,7 +41,7 @@ def roll_outcome(command: str, rng: random.Random) -> str:
 async def pick_artifact(db: aiosqlite.Connection, rarity: str) -> aiosqlite.Row | None:
     """A random exhibit of this rarity. If there is none, try the other rarities (ФТ-12).
 
-    Returns None only if no exhibit is published at all.
+    Returns None when no published, visible exhibit is available.
     """
     for candidate_rarity in RARITY_FALLBACK_ORDER[rarity]:
         artifact = await repository.random_artifact_by_rarity(db, candidate_rarity)
@@ -101,7 +101,7 @@ async def dig(
         if outcome in RARITIES:
             artifact = await pick_artifact(db, outcome)
             if artifact is None:
-                # The catalog is empty: give a joke find instead (PLAN.md, issue 1).
+                # No published, visible exhibit is available. Award a joke (PLAN.md, issue 1).
                 outcome = "joke"
             else:
                 # Log the rarity that the player actually got, not the rolled one.

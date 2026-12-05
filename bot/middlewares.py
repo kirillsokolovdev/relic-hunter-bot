@@ -1,5 +1,3 @@
-"""Middlewares: code that runs before a handler."""
-
 from datetime import datetime, timezone
 
 from aiogram import BaseMiddleware
